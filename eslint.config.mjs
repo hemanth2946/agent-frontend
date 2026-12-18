@@ -11,6 +11,7 @@ const ELEMENTS = [
   { type: "store", pattern: "src/store/**/*" },
   { type: "hooks", pattern: "src/hooks/**/*" },
   { type: "lib", pattern: "src/lib/**/*" },
+  { type: "content", pattern: "src/content/**/*" },
   { type: "config", pattern: "src/config/**/*" },
   { type: "providers", pattern: "src/providers/**/*" },
   { type: "types", pattern: "src/types/**/*" },
@@ -35,17 +36,17 @@ export default defineConfig([
           rules: [
             {
               from: { type: "app" },
-              allow: { to: { type: ["features", "ui", "lib", "services", "config", "hooks", "store", "types", "providers"] } },
+              allow: { to: { type: ["features", "ui", "lib", "services", "config", "hooks", "store", "types", "providers", "content"] } },
             },
             {
               from: { type: "features" },
               allow: [
                 { to: { type: "features", internalPath: "index.ts" } },
-                { to: { type: ["ui", "lib", "services", "config", "hooks", "types"] } },
+                { to: { type: ["ui", "lib", "services", "config", "hooks", "types", "content"] } },
               ],
             },
-            { from: { type: "ui" }, allow: { to: { type: ["lib", "hooks", "ui"] } } },
-            { from: { type: "services" }, allow: { to: { type: ["lib", "config", "types", "services"] } } },
+            { from: { type: "ui" }, allow: { to: { type: ["lib", "hooks", "ui", "config"] } } },
+            { from: { type: "services" }, allow: { to: { type: ["lib", "config", "types", "services", "content"] } } },
             { from: { type: "store" }, allow: { to: { type: ["lib", "types"] } } },
             { from: { type: "hooks" }, allow: { to: { type: ["lib", "types"] } } },
             { from: { type: "providers" }, allow: { to: { type: ["lib", "types", "store", "hooks", "config"] } } },

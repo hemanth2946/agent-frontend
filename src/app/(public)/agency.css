@@ -1,0 +1,65 @@
+@layer components {
+  .agency-container {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+  }
+
+  .agency-section {
+    padding-block: clamp(3rem, 7vw, 7rem);
+  }
+
+  .agency-heading {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 5.75rem);
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+  }
+
+  .agency-action {
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0.75rem 1.1rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .agency-action:hover {
+    filter: brightness(1.13);
+  }
+
+  .agency-marquee {
+    overflow: hidden;
+  }
+
+  .agency-marquee-row {
+    display: flex;
+    width: max-content;
+    animation: agency-marquee 42s linear infinite;
+  }
+
+  .agency-marquee:hover .agency-marquee-row,
+  .agency-marquee:focus-within .agency-marquee-row {
+    animation-play-state: paused;
+  }
+
+  @keyframes agency-marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agency-marquee {
+      overflow-x: auto;
+    }
+
+    .agency-marquee-row {
+      animation: none;
+    }
+
+    .agency-marquee-copy {
+      display: none;
+    }
+  }
+}

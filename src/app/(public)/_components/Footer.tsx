@@ -1,12 +1,32 @@
-import { PRODUCT_NAME } from "@/config/constants";
+import Link from "next/link";
+import { getSiteSettings } from "@/services/site-settings";
+import { Logo } from "@/ui/brand/Logo";
 
-export function Footer() {
+export async function Footer() {
+  const settings = await getSiteSettings();
+
   return (
-    <footer className="border-border border-t py-8">
-      <div className="container mx-auto px-4 text-center">
-        <p className="text-muted-foreground text-sm">
-          © {new Date().getFullYear()} {PRODUCT_NAME}
-        </p>
+    <footer className="border-border border-t">
+      <div className="agency-container flex flex-wrap items-start justify-between gap-8 py-10">
+        <div className="space-y-3">
+          <Link href="/" className="inline-flex">
+            <Logo size="sm" />
+          </Link>
+          <p className="text-muted-foreground text-sm">{settings.footerLine}</p>
+        </div>
+        <nav className="flex flex-wrap gap-4 text-sm" aria-label="Footer navigation">
+          {settings.nav.map(({ href, label }) => (
+            <Link key={href} href={href}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <a
+          className="text-muted-foreground text-sm underline underline-offset-4"
+          href={`mailto:${settings.email}`}
+        >
+          {settings.email}
+        </a>
       </div>
     </footer>
   );
