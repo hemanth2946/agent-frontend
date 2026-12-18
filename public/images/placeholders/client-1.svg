@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64">
+  <!-- DRAFT -->
+  <rect x="2" y="2" width="156" height="60" rx="6" fill="none" stroke="#af9380" stroke-width="2"/>
+  <text x="80" y="39" fill="#be9e86" font-family="system-ui,sans-serif" font-size="18" font-weight="600" text-anchor="middle">Client 01</text>
+</svg>

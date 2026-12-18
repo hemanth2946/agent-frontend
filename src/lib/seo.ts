@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { env } from "@/config/env";
+import { PRODUCT_DESCRIPTION } from "@/config/constants";
 
 interface BuildMetadataOptions {
   title?: string;
@@ -10,17 +11,18 @@ interface BuildMetadataOptions {
 
 export function buildMetadata({
   title,
-  description = "Built on starter-frontend.",
-  path = "",
-  image = "/og-image.png",
+  description = PRODUCT_DESCRIPTION,
+  path = "/",
+  image = "/opengraph-image",
 }: BuildMetadataOptions = {}): Metadata {
   const siteName = env.NEXT_PUBLIC_SITE_NAME;
-  const url = `${env.NEXT_PUBLIC_APP_URL}${path}`;
-  const pageTitle = title ? `${title} — ${siteName}` : siteName;
+  const url = new URL(path, env.NEXT_PUBLIC_APP_URL);
+  const pageTitle = title ? `${title} | ${siteName}` : siteName;
 
   return {
-    title: pageTitle,
+    title,
     description,
+    alternates: { canonical: url },
     openGraph: {
       title: pageTitle,
       description,
@@ -30,11 +32,6 @@ export function buildMetadata({
       locale: "en_US",
       type: "website",
     },
-    twitter: {
-      card: "summary_large_image",
-      title: pageTitle,
-      description,
-      images: [image],
-    },
+    twitter: { card: "summary_large_image", title: pageTitle, description, images: [image] },
   };
 }

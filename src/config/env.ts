@@ -4,7 +4,7 @@ const clientSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
   NEXT_PUBLIC_API_URL: z.string().url().default("http://localhost:8787"),
   NEXT_PUBLIC_MEDIA_URL: z.string().default("https://pub-placeholder.r2.dev"),
-  NEXT_PUBLIC_SITE_NAME: z.string().default("Starter App"),
+  NEXT_PUBLIC_SITE_NAME: z.string().default("[AGENCY NAME]"),
 });
 
 const sharedSchema = z.object({

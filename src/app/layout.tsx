@@ -1,34 +1,58 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Inter, Dancing_Script } from "next/font/google";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from "@/config/constants";
+import { env } from "@/config/env";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Dancing Script 700 chosen over Pinyon Script: heavier stroke weight is legible
+// at header size (~20px), whereas Pinyon Script is too thin for display use.
+const dancing = Dancing_Script({
+  variable: "--font-pinyon",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Starter App",
-  description: "Built on starter-frontend.",
+  metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
+  title: {
+    default: PRODUCT_NAME,
+    template: `%s | ${PRODUCT_NAME}`,
+  },
+  description: PRODUCT_DESCRIPTION,
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${playfair.variable} ${inter.variable} ${dancing.variable} h-full`}
       suppressHydrationWarning
     >
       <body
         className="bg-background text-foreground flex min-h-full flex-col antialiased"
         suppressHydrationWarning
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <Providers>{children}</Providers>
         </ThemeProvider>
       </body>
