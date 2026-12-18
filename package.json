@@ -1,17 +1,17 @@
 {
-  "name": "starter-frontend",
+  "name": "agency-frontend",
   "version": "0.1.0",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/starter-frontend"
+    "url": "https://github.com/hemanth2946/agent-frontend"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint && tsc --noEmit",
-    "test": "vitest",
+    "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "prepare": "husky"
   },
