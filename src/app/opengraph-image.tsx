@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "[AGENCY NAME] — Independent ad agency";
+export const alt = "HOA — Independent ad agency";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -51,7 +51,7 @@ export default function OgImage() {
           lineHeight: 1,
         }}
       >
-        [AGENCY NAME]
+        House of Anbava
       </div>
 
       {/* Tagline */}

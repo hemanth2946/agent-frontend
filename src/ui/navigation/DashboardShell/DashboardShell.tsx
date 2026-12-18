@@ -15,10 +15,40 @@ export function DashboardShell({ children }: DashboardShellProps) {
           </Link>
           <nav className="flex gap-4 text-sm">
             <Link
-              href="/admin/items"
+              href="/admin/works"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              Items
+              Works
+            </Link>
+            <Link
+              href="/admin/services"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Services
+            </Link>
+            <Link
+              href="/admin/clients"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Clients
+            </Link>
+            <Link
+              href="/admin/testimonials"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Testimonials
+            </Link>
+            <Link
+              href="/admin/team"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Team
+            </Link>
+            <Link
+              href="/admin/leads"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Leads
             </Link>
           </nav>
         </div>

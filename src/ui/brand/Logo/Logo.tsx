@@ -14,7 +14,7 @@ const taglineSize = { sm: "text-[1.375rem]", md: "text-[1.75rem]", lg: "text-[2.
 export function Logo({ className, size = "md" }: LogoProps) {
   return (
     <span
-      aria-label="[AGENCY NAME]"
+      aria-label="House of Anbava — Independent ad agency"
       className={cn("flex flex-col items-start leading-none select-none", className)}
     >
       <span
@@ -24,7 +24,7 @@ export function Logo({ className, size = "md" }: LogoProps) {
           wordmarkSize[size],
         )}
       >
-        [AGENCY NAME]
+        House of Anbava
       </span>
       {/* DRAFT */}
       <span
